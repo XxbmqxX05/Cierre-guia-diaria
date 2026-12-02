@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0b1120">
+    <title>Control de Cierre | Popeyes</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <main class="app">
+
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">POPEYES · CONTROL OPERATIVO</p>
+                <h1>Control de cierre</h1>
+                <p class="subtitle">Rutina de cierre de tienda</p>
+            </div>
+            <div class="clock-icon">🌙</div>
+        </header>
+
+        <section class="progress-card">
+            <div class="progress-heading">
+                <div>
+                    <p class="eyebrow">PROGRESO GENERAL</p>
+                    <h2 id="progressPercent">0%</h2>
+                </div>
+                <span id="progressBadge" class="status-badge pending">En progreso</span>
+            </div>
+
+            <div class="progress-track">
+                <div id="progressBar" class="progress-fill"></div>
+            </div>
+
+            <div class="progress-footer">
+                <span id="progressCount">0 de 0 controles completados</span>
+                <span id="progressRemaining">Pendientes: 0</span>
+            </div>
+        </section>
+
+        <nav class="section-nav" aria-label="Secciones del cierre">
+            <a href="#administrativo">Cierre</a>
+            <a href="#almacenamiento">Almacén</a>
+            <a href="#cocina">Cocina</a>
+            <a href="#salon">Salón</a>
+            <a href="#novedades">Novedades</a>
+        </nav>
+
+        <section class="section" id="administrativo">
+            <div class="section-heading">
+                <div>
+                    <span class="section-number">01</span>
+                    <h2>Cierre administrativo</h2>
+                </div>
+                <span class="section-icon">💼</span>
+            </div>
+
+            <div class="panel">
+                <div class="task-row">
+                    <div class="task-info">
+                        <strong>Cierre de cajas</strong>
+                        <small>Verificar que el cierre esté realizado.</small>
+                    </div>
+                    <button class="complete-button" data-task="cashDone">Por hacer</button>
+                </div>
+
+                <div class="task-row">
+                    <div class="task-info">
+                        <strong>Inventario completo</strong>
+                        <small>Verificar que el inventario esté finalizado.</small>
+                    </div>
+                    <button class="complete-button" data-task="inventoryDone">Por hacer</button>
+                </div>
+
+                <div class="amount-field">
+                    <label for="depositAmount">Monto a depositar (S/)</label>
+                    <input
+                        type="number"
+                        id="depositAmount"
+                        min="0"
+                        step="0.01"
+                        inputmode="decimal"
+                        placeholder="Ej. 850.00"
+                    >
+                    <small id="depositStatus">Ingresa el monto para completar este control.</small>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="almacenamiento">
+            <div class="section-heading">
+                <div>
+                    <span class="section-number">02</span>
+                    <h2>Almacenamiento</h2>
+                </div>
+                <span class="section-icon">📦</span>
+            </div>
+
+            <p class="section-description">
+                Registra los productos revisados y confirma el orden y limpieza de cada área.
+            </p>
+
+            <div id="storageContainer"></div>
+        </section>
+
+        <section class="section" id="cocina">
+            <div class="section-heading">
+                <div>
+                    <span class="section-number">03</span>
+                    <h2>Revisión de cocina</h2>
+                </div>
+                <span class="section-icon">🍗</span>
+            </div>
+
+            <div class="panel">
+                <p class="panel-title">Verificación de limpieza</p>
+                <div id="kitchenTasks"></div>
+                <div class="final-check">
+                    <div>
+                        <strong>¿La cocina está completamente lista?</strong>
+                        <small>Confirmación final de la cocina.</small>
+                    </div>
+                    <button class="complete-button" data-task="kitchenReady">Por hacer</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="salsasServicio">
+            <div class="section-heading">
+                <div>
+                    <span class="section-number">04</span>
+                    <h2>Salsas de servicio</h2>
+                </div>
+                <span class="section-icon">🥫</span>
+            </div>
+
+            <div class="panel">
+                <p class="panel-title">Verificación de estación</p>
+                <div id="serviceSauceTasks"></div>
+                <p class="helper-text">
+                    Selecciona Sí o No en cada revisión. Todas deben tener una respuesta para completar esta sección.
+                </p>
+            </div>
+        </section>
+
+        <section class="section" id="salon">
+            <div class="section-heading">
+                <div>
+                    <span class="section-number">05</span>
+                    <h2>Baños y salón</h2>
+                </div>
+                <span class="section-icon">🧹</span>
+            </div>
+
+            <div class="panel" id="salonTasks"></div>
+        </section>
+
+        <section class="section" id="novedades">
+            <div class="section-heading">
+                <div>
+                    <span class="section-number">06</span>
+                    <h2>Novedades</h2>
+                </div>
+                <span class="section-icon">📝</span>
+            </div>
+
+            <p class="section-description">
+                Registra observaciones o pendientes encontrados durante el recorrido.
+            </p>
+
+            <div class="panel">
+                <label for="noveltyCategory">Categoría</label>
+                <select id="noveltyCategory">
+                    <option value="Secos">Secos</option>
+                    <option value="Salsas">Salsas</option>
+                    <option value="Refrigeración">Refrigeración</option>
+                    <option value="Congelación">Congelación</option>
+                    <option value="Cocina">Cocina</option>
+                    <option value="Salsas de servicio">Salsas de servicio</option>
+                    <option value="Baños y salón">Baños y salón</option>
+                    <option value="Cierre administrativo">Cierre administrativo</option>
+                    <option value="Otro">Otro</option>
+                </select>
+
+                <label for="noveltyProduct">Producto o elemento</label>
+                <select id="noveltyProduct"></select>
+
+                <label for="noveltyDescription">Descripción de la novedad</label>
+                <textarea
+                    id="noveltyDescription"
+                    rows="3"
+                    placeholder="Describe lo encontrado o lo que queda pendiente..."
+                ></textarea>
+
+                <button id="addNovelty" class="primary-button">
+                    + Agregar novedad
+                </button>
+            </div>
+
+            <div class="novelty-list-heading">
+                <h3>Registros de novedades</h3>
+                <span id="noveltyCount">0 registros</span>
+            </div>
+
+            <div id="noveltyList"></div>
+        </section>
+
+        <section id="completionCard" class="completion-card hidden">
+            <div class="completion-icon">✓</div>
+            <h2>¡Cierre completado al 100%!</h2>
+            <p>Todas las revisiones y controles obligatorios están completados.</p>
+        </section>
+
+        <footer class="app-footer">
+            <p>POPEYES · CONTROL DE CIERRE</p>
+            <small>Los registros se guardan en este dispositivo.</small>
+            <button id="resetButton" class="reset-button">Reiniciar cierre</button>
+        </footer>
+
+    </main>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
